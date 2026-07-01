@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta máquina de escribir</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#1e1e1e;
+    font-family:monospace;
+    overflow:hidden;
+}
+
+/* MAQUINA */
+.machine{
+    position:relative;
+    width:700px;
+    height:500px;
+}
+
+/* RODILLO */
+.roll{
+    position:absolute;
+    top:120px;
+    left:50%;
+    transform:translateX(-50%);
+    width:520px;
+    height:35px;
+    background:#444;
+    border-radius:20px;
+    box-shadow:inset 0 4px 6px rgba(255,255,255,0.2);
+}
+
+/* PAPEL */
+.paper{
+    position:absolute;
+    bottom:80px;
+    left:50%;
+    transform:translate(-50%,300px);
+    width:480px;
+    min-height:700px;
+    background:#f5f0dc;
+    box-shadow:0 20px 40px rgba(0,0,0,0.5);
+    padding:40px;
+    overflow:hidden;
+    transition:transform 0.05s linear;
+}
+
+/* TEXTO */
+#text{
+    font-size:16px;
+    line-height:1.6;
+    white-space:pre-wrap;
+}
+
+/* BASE */
+.base{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:120px;
+    background:#111;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="machine">
+
+    <div class="paper" id="paper">
+        <div id="text"></div>
+    </div>
+
+    <div class="roll"></div>
+    <div class="base"></div>
+
+</div>
+
+<script>
+
+const carta = `Para Martina ❤️
+
+Hoy se cumplen tres meses desde aquel 2 de abril de 2026 a las 17:00 horas.
+
+Desde ese momento todo cambió.
+
+Gracias por estar conmigo, por tu amor y por cada momento compartido.
+
+Esto es solo el comienzo de nuestra historia.
+
+Con todo mi cariño,
+Ayrton ❤️`;
+
+const text = document.getElementById("text");
+const paper = document.getElementById("paper");
+
+let i = 0;
+
+/* posición inicial del papel */
+let posY = 300;
+
+function escribir(){
+
+    if(i >= carta.length){
+        text.innerHTML = carta;
+        return;
+    }
+
+    text.innerHTML = carta.substring(0,i);
+
+    /* efecto máquina: papel sube lentamente */
+    posY -= 0.6;
+    paper.style.transform = `translate(-50%,${posY}px)`;
+
+    i++;
+    setTimeout(escribir,40);
+}
+
+escribir();
+
+</script>
+
+</body>
+</html>
